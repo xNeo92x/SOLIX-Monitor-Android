@@ -1,7 +1,7 @@
 [package]
 name = "solix-monitor-android"
 description = "SOLIX Monitor für Android – GPUI-Oberfläche über gpui-mobile (Vulkan/wgpu)"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/xNeo92x/SOLIX-Monitor-Android"

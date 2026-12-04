@@ -53,6 +53,11 @@ das Artefakt `solix-monitor-android-arm64` herunterladen.
 
 ### Signatur
 
+Ab v0.2.1 sind die Release-APKs mit einem festen Schlüssel signiert
+(SHA-256 `E5:B7:0C:4A:5C:7E:BC:7A:32:10:64:E4:85:42:42:36:EE:B8:C1:09:C9:BD:B6:66:C1:57:13:E7:EA:FD:6B:40`).
+Wer v0.2.0 installiert hat, muss die App für v0.2.1 einmal deinstallieren;
+danach lassen sich Updates direkt darüber installieren.
+
 Ohne hinterlegten Schlüssel signiert die CI mit einem zufälligen
 Debug-Schlüssel. Android lässt Updates dann nur nach Deinstallation zu. Für
 dauerhaft aktualisierbare Releases einen eigenen Schlüssel als
