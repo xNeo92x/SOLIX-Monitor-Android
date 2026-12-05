@@ -6220,7 +6220,7 @@ dependencies = [
 [[package]]
 name = "solix-core"
 version = "0.3.2"
-source = "git+https://github.com/xNeo92x/SOLIX-Monitor-Desktop?tag=v0.3.2#d6d01cf8c081e65f282fc2deb0d950746484f545"
+source = "git+https://github.com/xNeo92x/SOLIX-Monitor-Desktop?branch=android-installer#62776dcbbbfe1c4491296e64694e0267b69fd048"
 dependencies = [
  "log",
  "serde",
@@ -6249,7 +6249,7 @@ dependencies = [
 [[package]]
 name = "solix-ui"
 version = "0.3.2"
-source = "git+https://github.com/xNeo92x/SOLIX-Monitor-Desktop?tag=v0.3.2#d6d01cf8c081e65f282fc2deb0d950746484f545"
+source = "git+https://github.com/xNeo92x/SOLIX-Monitor-Desktop?branch=android-installer#62776dcbbbfe1c4491296e64694e0267b69fd048"
 dependencies = [
  "anyhow",
  "chrono",

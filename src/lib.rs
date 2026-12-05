@@ -10,6 +10,8 @@
 extern crate gpui_mobile;
 
 #[cfg(target_os = "android")]
+mod installer;
+#[cfg(target_os = "android")]
 mod wifi;
 
 /// GitHub-Repository, dessen Releases die App auf neue APKs prüft.
@@ -29,7 +31,7 @@ mod android {
     use solix_core::reader::Connector;
     use solix_ui::{Assets, Host, SolixApp, UpdateMode};
 
-    use super::{UPDATE_ASSET, UPDATE_REPO, wifi};
+    use super::{UPDATE_ASSET, UPDATE_REPO, installer, wifi};
 
     struct AndroidHost {
         files_dir: Option<PathBuf>,
@@ -89,10 +91,18 @@ mod android {
             UPDATE_ASSET
         }
 
-        /// Android installiert APKs nur über den Paketinstaller – die App lädt
-        /// die neue APK deshalb über den Browser herunter.
+        /// Die App lädt die APK selbst, prüft die Prüfsumme und übergibt sie
+        /// dem Paketinstaller; der Benutzer bestätigt dort.
         fn update_mode(&self) -> UpdateMode {
-            UpdateMode::NotifyOnly
+            UpdateMode::PackageInstaller
+        }
+
+        fn install_update(&self, data: Vec<u8>) -> Result<(), String> {
+            installer::install(data)
+        }
+
+        fn open_installer(&self) -> Result<(), String> {
+            installer::open_installer()
         }
     }
 
@@ -141,6 +151,10 @@ mod android {
             log::error!("GPUI-Plattform konnte nicht initialisiert werden");
             return;
         };
+        // Eigene Versionsnummer der App (nicht die der gemeinsamen Crates).
+        solix_core::version::Version::set_current(env!("CARGO_PKG_VERSION"));
+        // APK eines bereits installierten Updates aufräumen.
+        installer::clean_up();
         // Systemsprache: Deutsch, sonst Englisch.
         let language = solix_core::i18n::init(system_locale());
         log::info!("Sprache: {}", language.code());

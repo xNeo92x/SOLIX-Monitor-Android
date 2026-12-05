@@ -16,8 +16,8 @@ crate-type = ["cdylib", "lib"]
 [dependencies]
 # Gemeinsamer Kern und Oberfläche aus der Desktop-Repo – dadurch sehen
 # Desktop und Android identisch aus.
-solix-core = { git = "https://github.com/xNeo92x/SOLIX-Monitor-Desktop", tag = "v0.3.2" }
-solix-ui = { git = "https://github.com/xNeo92x/SOLIX-Monitor-Desktop", tag = "v0.3.2" }
+solix-core = { git = "https://github.com/xNeo92x/SOLIX-Monitor-Desktop", branch = "android-installer" }
+solix-ui = { git = "https://github.com/xNeo92x/SOLIX-Monitor-Desktop", branch = "android-installer" }
 
 # GPUI (https://gpui.rs) in der Version, auf der gpui-mobile aufsetzt.
 gpui = { package = "gpui-pre", version = "=0.3.12", default-features = false }
