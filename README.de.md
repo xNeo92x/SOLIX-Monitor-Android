@@ -23,6 +23,8 @@ einspaltig an.
 - Demo-Modus ohne Solarbank
 - Verbindungstest und frei wählbares Aktualisierungsintervall
 - Hell-/Dunkel-/Systemmodus
+- Weihnachts-Theme vom 24. bis 26. Dezember (Lichterkette, Schneefall,
+  verschneite Karten)
 - Deutsch und Englisch – automatisch nach Systemsprache (andere Sprachen → Englisch)
 - Modbus-Verbindungen werden – wie bisher – explizit über das WLAN geleitet,
   auch wenn Android mobile Daten bevorzugt

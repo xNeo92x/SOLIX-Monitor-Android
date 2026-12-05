@@ -23,6 +23,8 @@ version.
 - Demo mode without a Solarbank
 - Connection test and selectable refresh interval
 - Light, dark and system theme
+- Christmas theme from 24 to 26 December (string of lights, falling snow,
+  snow-capped cards)
 - English and German – picked automatically from the system language (other
   languages fall back to English)
 - Modbus connections are – as before – routed explicitly over Wi-Fi, even if
