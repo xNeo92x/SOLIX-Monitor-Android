@@ -28,8 +28,10 @@ einspaltig an.
 - Deutsch und Englisch – automatisch nach Systemsprache (andere Sprachen → Englisch)
 - Modbus-Verbindungen werden – wie bisher – explizit über das WLAN geleitet,
   auch wenn Android mobile Daten bevorzugt
-- **Update-Prüfung**: gleicht die GitHub-Releases dieser Repo ab und bietet
-  die neue APK zum Herunterladen an
+- **Updates in der App**: gleicht die GitHub-Releases dieser Repo ab, lädt
+  die neue APK, prüft die SHA-256-Prüfsumme und öffnet den Android-Installer –
+  beim ersten Update fragt Android einmalig, ob SOLIX Monitor Apps
+  installieren darf
 - Rein lesender Modbus-Client (`FC03`/`FC04`)
 
 ## Technik

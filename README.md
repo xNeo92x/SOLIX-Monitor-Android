@@ -29,8 +29,10 @@ version.
   languages fall back to English)
 - Modbus connections are – as before – routed explicitly over Wi-Fi, even if
   Android prefers mobile data
-- **Update check**: compares the GitHub releases of this repository and offers
-  the new APK for download
+- **In-app updates**: compares the GitHub releases of this repository,
+  downloads the new APK, verifies its SHA-256 checksum and opens the Android
+  installer – on the first update Android asks once to allow SOLIX Monitor to
+  install apps
 - Read-only Modbus client (`FC03`/`FC04`)
 
 ## Technology
