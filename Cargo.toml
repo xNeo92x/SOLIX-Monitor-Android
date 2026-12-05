@@ -1,7 +1,7 @@
 [package]
 name = "solix-monitor-android"
 description = "SOLIX Monitor für Android – GPUI-Oberfläche über gpui-mobile (Vulkan/wgpu)"
-version = "0.2.1"
+version = "0.3.0"
 edition = "2024"
 license = "MIT"
 repository = "https://github.com/xNeo92x/SOLIX-Monitor-Android"
@@ -16,8 +16,8 @@ crate-type = ["cdylib", "lib"]
 [dependencies]
 # Gemeinsamer Kern und Oberfläche aus der Desktop-Repo – dadurch sehen
 # Desktop und Android identisch aus.
-solix-core = { git = "https://github.com/xNeo92x/SOLIX-Monitor-Desktop", rev = "662c94675ae1e8370edb30604467e2f57cda2186" }
-solix-ui = { git = "https://github.com/xNeo92x/SOLIX-Monitor-Desktop", rev = "662c94675ae1e8370edb30604467e2f57cda2186" }
+solix-core = { git = "https://github.com/xNeo92x/SOLIX-Monitor-Desktop", tag = "v0.3.0" }
+solix-ui = { git = "https://github.com/xNeo92x/SOLIX-Monitor-Desktop", tag = "v0.3.0" }
 
 # GPUI (https://gpui.rs) in der Version, auf der gpui-mobile aufsetzt.
 gpui = { package = "gpui-pre", version = "=0.3.12", default-features = false }

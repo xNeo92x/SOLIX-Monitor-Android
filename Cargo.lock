@@ -6219,8 +6219,8 @@ dependencies = [
 
 [[package]]
 name = "solix-core"
-version = "0.2.0"
-source = "git+https://github.com/xNeo92x/SOLIX-Monitor-Desktop?rev=662c94675ae1e8370edb30604467e2f57cda2186#662c94675ae1e8370edb30604467e2f57cda2186"
+version = "0.3.0"
+source = "git+https://github.com/xNeo92x/SOLIX-Monitor-Desktop?tag=v0.3.0#f94ff7c93884fe1c7aea008a0a94b08f883be4e8"
 dependencies = [
  "log",
  "serde",
@@ -6231,7 +6231,7 @@ dependencies = [
 
 [[package]]
 name = "solix-monitor-android"
-version = "0.2.1"
+version = "0.3.0"
 dependencies = [
  "android-activity",
  "android_logger",
@@ -6248,8 +6248,8 @@ dependencies = [
 
 [[package]]
 name = "solix-ui"
-version = "0.2.0"
-source = "git+https://github.com/xNeo92x/SOLIX-Monitor-Desktop?rev=662c94675ae1e8370edb30604467e2f57cda2186#662c94675ae1e8370edb30604467e2f57cda2186"
+version = "0.3.0"
+source = "git+https://github.com/xNeo92x/SOLIX-Monitor-Desktop?tag=v0.3.0#f94ff7c93884fe1c7aea008a0a94b08f883be4e8"
 dependencies = [
  "anyhow",
  "chrono",
