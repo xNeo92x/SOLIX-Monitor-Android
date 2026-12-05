@@ -19,7 +19,7 @@ const TRANSPORT_WIFI: i32 = 1;
 pub fn connect_via_wifi(host: &str, port: u16) -> Result<TcpStream, String> {
     let addresses: Vec<SocketAddr> = (host, port)
         .to_socket_addrs()
-        .map_err(|error| format!("Adresse konnte nicht aufgelöst werden: {error}"))?
+        .map_err(|error| solix_core::tr!("Could not resolve address: {error}", "Adresse konnte nicht aufgelöst werden: {error}"))?
         .collect();
     let network = wifi_network_handle();
     if network.is_none() {
@@ -33,10 +33,8 @@ pub fn connect_via_wifi(host: &str, port: u16) -> Result<TcpStream, String> {
             Err(error) => last_error = Some(error),
         }
     }
-    Err(format!(
-        "Keine Verbindung zu {host}:{port}: {}",
-        last_error.unwrap_or_else(|| "keine gültige Adresse".into())
-    ))
+    let reason = last_error.unwrap_or_else(|| solix_core::i18n::t("no valid address", "keine gültige Adresse").into());
+    Err(solix_core::tr!("No connection to {host}:{port}: {reason}", "Keine Verbindung zu {host}:{port}: {reason}"))
 }
 
 fn connect(address: SocketAddr, network: Option<u64>) -> Result<TcpStream, String> {

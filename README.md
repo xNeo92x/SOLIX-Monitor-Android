@@ -1,92 +1,100 @@
-# SOLIX Monitor für Android (GPUI)
+# SOLIX Monitor for Android (GPUI)
 
-Android-Version des SOLIX Monitor für die **Anker SOLIX Solarbank 4 E5000
-Pro** – gebaut mit [GPUI](https://gpui.rs/) statt Jetpack Compose. Die App
-liest die Live-Daten direkt per Modbus TCP im lokalen Heimnetz und benötigt
-weder die Anker-Cloud noch Anker-Zugangsdaten.
+**English** · [Deutsch](README.de.md)
 
-Die Oberfläche ist **dieselbe** wie in
+Android version of SOLIX Monitor for the **Anker SOLIX Solarbank 4 E5000
+Pro** – built with [GPUI](https://gpui.rs/) instead of Jetpack Compose. The
+app reads live data directly via Modbus TCP on your local home network and
+needs neither the Anker cloud nor Anker credentials.
+
+The interface is **the same** as in
 [SOLIX-Monitor-Desktop](https://github.com/xNeo92x/SOLIX-Monitor-Desktop):
-Beide Apps verwenden die Crates `solix-core` (Modbus, Datenmodell) und
-`solix-ui` (GPUI-Oberfläche) aus der Desktop-Repo. Auf schmalen Displays
-ordnet sich das Layout – wie die CSS-Media-Queries der Originalversion –
-einspaltig an.
+both apps use the crates `solix-core` (Modbus, data model) and `solix-ui`
+(GPUI interface) from the desktop repository. On narrow displays the layout
+switches to a single column – just like the CSS media queries of the original
+version.
 
-## Funktionen
+## Features
 
-- Live-Energiefluss für PV, Haus, Batterie und Netz mit animierten Flussrichtungen
-- Akkustand, Lade-/Entladestatus und Betriebsmodus
-- Gesamtenergien und technische Gerätedaten
-- Leistungsverlauf der letzten 60 Minuten (bleibt über Neustarts erhalten)
-- Demo-Modus ohne Solarbank
-- Verbindungstest und frei wählbares Aktualisierungsintervall
-- Hell-/Dunkel-/Systemmodus
-- Modbus-Verbindungen werden – wie bisher – explizit über das WLAN geleitet,
-  auch wenn Android mobile Daten bevorzugt
-- **Update-Prüfung**: gleicht die GitHub-Releases dieser Repo ab und bietet
-  die neue APK zum Herunterladen an
-- Rein lesender Modbus-Client (`FC03`/`FC04`)
+- Live energy flow for PV, home, battery and grid with animated flow directions
+- Battery level, charge/discharge status and operating mode
+- Energy totals and technical device data
+- Power history of the last 60 minutes (kept across restarts)
+- Demo mode without a Solarbank
+- Connection test and selectable refresh interval
+- Light, dark and system theme
+- English and German – picked automatically from the system language (other
+  languages fall back to English)
+- Modbus connections are – as before – routed explicitly over Wi-Fi, even if
+  Android prefers mobile data
+- **Update check**: compares the GitHub releases of this repository and offers
+  the new APK for download
+- Read-only Modbus client (`FC03`/`FC04`)
 
-## Technik
+## Technology
 
-| Baustein                  | Aufgabe                                                   |
-| ------------------------- | --------------------------------------------------------- |
-| `gpui-pre 0.3.12`         | GPUI-Snapshot von Zed (Layout, Rendering, Events)         |
-| `gpui-mobile`             | Android-Plattform für GPUI: Vulkan/GL über wgpu, Touch, IME |
-| `solix-ui` / `solix-core` | gemeinsame Oberfläche und Logik aus der Desktop-Repo      |
-| `src/lib.rs`              | `android_main`, Android-`Host` (Speicherort, Tastatur, Links) |
-| `src/wifi.rs`             | bindet Modbus-Sockets per `android_setsocknetwork` ans WLAN |
-| `android/`                | schlanker Gradle-Host (NativeActivity aus gpui-mobile)    |
+| Component                 | Purpose                                                    |
+| ------------------------- | ---------------------------------------------------------- |
+| `gpui-pre 0.3.12`         | GPUI snapshot from Zed (layout, rendering, events)         |
+| `gpui-mobile`             | Android platform for GPUI: Vulkan/GL via wgpu, touch, IME  |
+| `solix-ui` / `solix-core` | shared interface and logic from the desktop repository     |
+| `src/lib.rs`              | `android_main`, Android `Host` (storage, keyboard, links, language) |
+| `src/wifi.rs`             | binds Modbus sockets to Wi-Fi via `android_setsocknetwork` |
+| `android/`                | slim Gradle host (NativeActivity from gpui-mobile)         |
 
-Upstream-GPUI unterstützt Android (noch) nicht offiziell; die Plattformschicht
-kommt aus dem Community-Projekt
-[gpui-mobile](https://github.com/itsbalamurali/gpui-mobile), das auf exakt
-eine Commit-ID festgelegt ist.
+Upstream GPUI does not (yet) officially support Android; the platform layer
+comes from the community project
+[gpui-mobile](https://github.com/itsbalamurali/gpui-mobile), pinned to one
+exact commit.
 
-## APK herunterladen
+## Language
 
-Unter **Releases** liegt für jede Version `solix-monitor-android-arm64.apk`
-(Android 8.0+, 64-Bit-ARM). Neuere Versionen meldet die App selbst.
+The app follows the Android system language (`Locale.getDefault()`, which also
+respects a per-app language on Android 13+): German for German locales,
+English for everything else.
 
-Ohne Release: **Actions → Android Build & Release → Run workflow**, danach
-das Artefakt `solix-monitor-android-arm64` herunterladen.
+## Download the APK
 
-### Signatur
+Each release under **Releases** contains `solix-monitor-android-arm64.apk`
+(Android 8.0+, 64-bit ARM). The app reports newer versions by itself.
 
-Ab v0.2.1 sind die Release-APKs mit einem festen Schlüssel signiert
+Without a release: **Actions → Android Build & Release → Run workflow**, then
+download the artifact `solix-monitor-android-arm64`.
+
+### Signing
+
+Since v0.2.1 the release APKs are signed with a fixed key
 (SHA-256 `E5:B7:0C:4A:5C:7E:BC:7A:32:10:64:E4:85:42:42:36:EE:B8:C1:09:C9:BD:B6:66:C1:57:13:E7:EA:FD:6B:40`).
-Wer v0.2.0 installiert hat, muss die App für v0.2.1 einmal deinstallieren;
-danach lassen sich Updates direkt darüber installieren.
+If you installed v0.2.0, uninstall the app once before installing v0.2.1;
+after that, updates install directly on top.
 
-Ohne hinterlegten Schlüssel signiert die CI mit einem zufälligen
-Debug-Schlüssel. Android lässt Updates dann nur nach Deinstallation zu. Für
-dauerhaft aktualisierbare Releases einen eigenen Schlüssel als
-Repository-Secrets hinterlegen:
+Without a stored key, CI signs with a random debug key, and Android then only
+accepts updates after uninstalling. For releases that can be updated in place,
+store your own key as repository secrets:
 
 ```bash
 keytool -genkeypair -v -keystore solix-release.jks -alias solix \
   -keyalg RSA -keysize 4096 -validity 36500
-base64 -w0 solix-release.jks   # → Secret SOLIX_KEYSTORE_BASE64
+base64 -w0 solix-release.jks   # → secret SOLIX_KEYSTORE_BASE64
 ```
 
-Weitere Secrets: `SOLIX_KEYSTORE_PASSWORD`, `SOLIX_KEY_ALIAS`,
-`SOLIX_KEY_PASSWORD`. Die `.jks`-Datei sicher aufbewahren und **nicht**
-committen.
+Further secrets: `SOLIX_KEYSTORE_PASSWORD`, `SOLIX_KEY_ALIAS`,
+`SOLIX_KEY_PASSWORD`. Keep the `.jks` file safe and **do not** commit it.
 
-## Selbst bauen
+## Building it yourself
 
-Voraussetzungen:
+Requirements:
 
-- Rust stable (≥ 1.95) mit `rustup target add aarch64-linux-android`
+- Rust stable (≥ 1.95) with `rustup target add aarch64-linux-android`
 - `cargo install cargo-ndk`
-- Android SDK 36 und NDK r28 (z. B. über Android Studio)
+- Android SDK 36 and NDK r28 (e.g. via Android Studio)
 - JDK 17
 
 ```bash
 git clone https://github.com/xNeo92x/SOLIX-Monitor-Android.git
 cd SOLIX-Monitor-Android/android
 export ANDROID_NDK_HOME=$HOME/Android/Sdk/ndk/28.2.13676358
-./gradlew assembleDebug        # baut zuerst die Rust-Bibliothek, dann die APK
+./gradlew assembleDebug        # builds the Rust library first, then the APK
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
@@ -100,39 +108,39 @@ $env:ANDROID_NDK_HOME = "$env:LOCALAPPDATA\Android\Sdk\ndk\28.2.13676358"
 
 Logs: `adb logcat -s solix-monitor`
 
-### Gemeinsame Crates lokal mitentwickeln
+### Developing the shared crates locally
 
-Liegt die Desktop-Repo daneben, lassen sich Änderungen an `solix-ui` ohne
-Tag testen – in `Cargo.toml` vorübergehend:
+If the desktop repository sits next to this one, changes to `solix-ui` can be
+tested without a tag – temporarily in `Cargo.toml`:
 
 ```toml
 solix-core = { path = "../SOLIX-Monitor-Desktop/crates/solix-core" }
 solix-ui = { path = "../SOLIX-Monitor-Desktop/crates/solix-ui" }
 ```
 
-### Neues Release
+### New release
 
-1. Version in `Cargo.toml` anheben (bestimmt auch `versionName`/`versionCode`).
-2. Committen, Tag `vX.Y.Z` setzen und pushen.
-3. Der Workflow baut die APK, erzeugt `SHA256SUMS.txt` und veröffentlicht das Release.
+1. Bump the version in `Cargo.toml` (also determines `versionName`/`versionCode`).
+2. Commit, create the tag `vX.Y.Z` and push it.
+3. The workflow builds the APK, creates `SHA256SUMS.txt` and publishes the release.
 
-## Solarbank vorbereiten
+## Preparing the Solarbank
 
-1. Anker-App öffnen und die Solarbank auswählen.
-2. **Einstellungen → Steuerung durch Drittanbieter → Modbus TCP** aktivieren.
-3. Die dort angezeigte lokale IP-Adresse notieren.
-4. In SOLIX Monitor den Demo-Modus deaktivieren und die IP eintragen.
+1. Open the Anker app and select the Solarbank.
+2. Enable **Settings → Third-party control → Modbus TCP**.
+3. Note the local IP address shown there.
+4. In SOLIX Monitor, turn off demo mode and enter the IP.
 
-Standardwerte sind Port `502` und Geräte-ID `1`.
+Defaults are port `502` and device ID `1`.
 
-## Datenschutz
+## Privacy
 
-Gespeichert werden ausschließlich Verbindungseinstellungen und der
-Leistungsverlauf im privaten App-Speicher. Die Kommunikation erfolgt direkt
-zwischen Smartphone und Solarbank; zusätzlich fragt die Update-Prüfung
-`api.github.com` ab (abschaltbar). Keine Telemetrie, keine Cloud-Anmeldung.
+Only connection settings and the power history are stored, in the app's
+private storage. Communication happens directly between the phone and the
+Solarbank; in addition, the update check queries `api.github.com` (can be
+turned off). No telemetry, no cloud login.
 
-## Lizenz
+## License
 
-MIT. Die Java-Hostklassen unter `android/app/src/main/java/dev/gpui/mobile`
-stammen aus gpui-mobile (Apache-2.0), siehe `THIRD_PARTY_NOTICES.md`.
+MIT. The Java host classes under `android/app/src/main/java/dev/gpui/mobile`
+come from gpui-mobile (Apache-2.0), see `THIRD_PARTY_NOTICES.md`.

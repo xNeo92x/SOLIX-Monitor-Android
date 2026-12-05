@@ -98,6 +98,34 @@ mod android {
 
     /// Einstieg: wird von `android-activity` auf einem eigenen Thread
     /// aufgerufen und kehrt erst zurück, wenn die Activity beendet wird.
+    /// `Locale.getDefault().toLanguageTag()` – berücksichtigt auch die
+    /// App-spezifische Sprache (Android 13+).
+    fn system_locale() -> Option<String> {
+        jni::with_env(|env| {
+            let result = (|| -> ::jni::errors::Result<String> {
+                let locale = env
+                    .call_static_method(
+                        ::jni::jni_str!("java/util/Locale"),
+                        ::jni::jni_str!("getDefault"),
+                        ::jni::jni_sig!("()Ljava/util/Locale;"),
+                        &[],
+                    )?
+                    .l()?;
+                let tag = env
+                    .call_method(&locale, ::jni::jni_str!("toLanguageTag"), ::jni::jni_sig!("()Ljava/lang/String;"), &[])?
+                    .l()?;
+                let tag = env.cast_local::<::jni::objects::JString>(tag)?;
+                tag.try_to_string(env)
+            })();
+            result.map_err(|error| {
+                env.exception_clear();
+                error.to_string()
+            })
+        })
+        .map_err(|error| log::warn!("Systemsprache nicht ermittelbar: {error}"))
+        .ok()
+    }
+
     #[unsafe(no_mangle)]
     fn android_main(app: android_activity::AndroidApp) {
         android_logger::init_once(
@@ -113,6 +141,9 @@ mod android {
             log::error!("GPUI-Plattform konnte nicht initialisiert werden");
             return;
         };
+        // Systemsprache: Deutsch, sonst Englisch.
+        let language = solix_core::i18n::init(system_locale());
+        log::info!("Sprache: {}", language.code());
 
         let host: Rc<dyn Host> = Rc::new(AndroidHost {
             files_dir,
